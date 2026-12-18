@@ -174,7 +174,7 @@ footer p{margin:3px 0;max-width:90ch}
   <div class="wrap">
     <div>
       <p class="eyebrow" id="hello">Your morning job report</p>
-      <h1><b id="bigNum">—</b> product roles fit you right now</h1>
+      <h1><b id="bigNum">—</b> <span id="bigWord">product roles fit</span> you right now</h1>
       <p>Product manager, associate product manager and product internship roles for under 1 year of experience. Only roles posted in the last 2 days that are still open, collected every morning from company career pages, Internshala, Wellfound and other job boards.</p>
       <div class="prof"><span>PM · APM</span><span>Under 1 year</span><span>Posted in last 2 days</span><span>Remote India</span><span>Office in India</span><span>Remote worldwide</span><span>Full-time · Part-time · Internship</span></div>
     </div>
@@ -395,6 +395,7 @@ $('#hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' :
 fetch('data/jobs.json', {cache:'no-store'}).then(r => r.json()).then(d => {
   jobs = (Array.isArray(d.jobs) ? d.jobs : []).map(j => Object.assign(j, {_score: score(j)}));
   $('#bigNum').textContent = jobs.length;
+  $('#bigWord').textContent = jobs.length === 1 ? 'product role fits' : 'product roles fit';
   $('#kNew').textContent = jobs.filter(j => j.first_seen === today).length;
   $('#kCos').textContent = new Set(jobs.map(j => j.company.trim().toLowerCase())).size;
   const [dd, tt] = String(d.updated || '').split(' ');
