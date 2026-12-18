@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My product manager job watch</title>
+<meta name="claude:search" content="A job board of product manager, associate product manager and product internship roles for under 1 year of experience: remote for India, remote worldwide, and office or hybrid across India, posted in the last 2 days and still open, refreshed every morning.">
+<meta name="theme-color" content="#06474d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#0b1315);--card:light-dark(#ffffff,#131e21);--ink:light-dark(#0e1a1d,#eef3f3);--soft:light-dark(#5a6772,#9fb0b3);
+--line:light-dark(#e3e8ec,#223236);--hover:light-dark(#f8fafb,#17252a);
+--brand:#06474d;--brand2:#0a7a80;--tint:light-dark(#e7f4f3,#13393b);--tintink:light-dark(#075e64,#86dcd5);
+--cta:#ff6a3d;--cta2:#f2552a;--gold:#ffb020;--good:#12a36f;--ok:#e8930c;--low:light-dark(#9aa7ae,#5f7378)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3.5vw)}
+
+/* top bar */
+.nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;flex:none}
+.logo svg{width:30px;height:30px}
+.logo em{font-style:normal;color:var(--soft);font-weight:600}
+.find{flex:1;max-width:560px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
+.find:focus-within{border-color:var(--brand2);box-shadow:0 0 0 3px light-dark(#0a7a8022,#0a7a8044)}
+.find svg{width:18px;height:18px;flex:none;stroke:var(--soft);fill:none;stroke-width:2}
+.find input{flex:1;border:0;background:none;outline:0;font-size:16px;min-height:42px}
+.upd{margin-left:auto;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px light-dark(#12a36f22,#12a36f33)}
+@media(max-width:760px){.upd{display:none}.logo em{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(700px 340px at 100% 0%,#ff9f1c55 0,transparent 65%),radial-gradient(900px 420px at 70% 120%,#12b5ad66 0,transparent 60%),linear-gradient(135deg,#04343a,#06555b 50%,#08757a);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:34px 38px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:14px;color:#9fe0da;font-weight:700;margin:0 0 8px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;margin:0 0 12px;font-weight:800;letter-spacing:-.015em}
+.hero h1 b{color:var(--gold)}
+.hero p{margin:0;color:#cfe7e4;max-width:56ch;font-size:16px}
+.prof{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prof span{font-size:13px;font-weight:700;border-radius:8px;padding:6px 10px;background:#ffffff14;border:1px solid #ffffff2a}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(4px);border-radius:16px;padding:16px}
+.kpi dt{font-size:13px;color:#b9dcd8;font-weight:600}
+.kpi dd{margin:4px 0 0;font-size:30px;font-weight:800;line-height:1.1}
+.kpi.hot dd{color:var(--gold)}
+.kpi.goal{grid-column:1/-1;background:#fff;color:#0e1a1d;border:0}
+.kpi.goal dt{color:#5a6772}
+.goalrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.goalrow dd{font-size:26px}
+.goalrow dd small{font-size:15px;color:#5a6772;font-weight:700}
+.bar{height:10px;border-radius:99px;background:#eef1f3;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--cta))}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+.kpi .goalmsg{margin:8px 0 0;font-size:13px;color:#4a5761}
+
+/* recommended */
+.recs{padding-block:28px 8px}
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
+.h2row p{margin:0;color:var(--soft);font-size:14px}
+.recgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.recgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.recgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.recgrid .rec{flex:0 0 82%;scroll-snap-align:start}}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px light-dark(#0e1a1d0d,#0006)}
+@media(prefers-reduced-motion:no-preference){.rec,.row{transition:box-shadow .15s,border-color .15s,transform .15s}}
+.rec:hover{border-color:var(--brand2);box-shadow:0 10px 24px light-dark(#06474d1f,#0008);transform:translateY(-2px)}
+.rec .head{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.rec h3{font-size:16px;margin:0;line-height:1.3}
+.rec .co{font-size:13px;color:var(--soft);font-weight:600}
+.rec .act{display:flex;gap:8px;margin-top:auto}
+.rec .apply{flex:1;justify-content:center}
+
+/* layout */
+.main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding-block:22px 48px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:18px}
+@media(max-width:900px){.side{position:static}}
+.side h4{margin:0 0 8px;font-size:13px;color:var(--soft);font-weight:700}
+.loc{display:flex;flex-direction:column;gap:4px}
+.loc button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;border-radius:10px;padding:9px 10px;min-height:42px;cursor:pointer;font-weight:600;text-align:left}
+.loc button:hover{background:var(--hover)}
+.loc button[aria-pressed=true]{background:var(--tint);color:var(--tintink);font-weight:800}
+.loc .n{font-size:13px;font-weight:700;color:var(--soft);background:var(--bg);border-radius:99px;padding:1px 8px}
+.loc button[aria-pressed=true] .n{background:var(--card);color:var(--tintink)}
+@media(max-width:900px){.loc{flex-direction:row;overflow-x:auto;gap:6px}.loc button{flex:none;border:1px solid var(--line)}}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600;font-size:13px}
+.pills button:hover{border-color:var(--brand2)}
+.pills button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.tog input{width:18px;height:18px;accent-color:var(--brand2)}
+.reset{border:0;background:none;color:var(--brand2);font-weight:700;cursor:pointer;padding:6px 0;text-align:left;min-height:36px}
+
+.reshead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.reshead h2{font-size:20px}
+.reshead h2 span{color:var(--soft);font-weight:600}
+.reshead select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;min-height:40px;font-size:15px;font-weight:600}
+.list{display:flex;flex-direction:column;gap:10px}
+
+/* job row */
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.row:hover{border-color:var(--brand2);box-shadow:0 8px 20px light-dark(#06474d14,#0007)}
+.row.applied{opacity:.6}
+.tile{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:19px}
+.info h3{margin:0;font-size:16px;line-height:1.3;font-weight:800}
+.info h3 a{text-decoration:none}
+.info h3 a:hover{text-decoration:underline}
+.sub{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;font-size:13px;color:var(--soft);font-weight:600}
+.sub b{color:var(--ink);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--bg);color:var(--soft)}
+.tag.you{background:var(--tint);color:var(--tintink)}
+.tag.exp{background:light-dark(#fff4dc,#3a2d10);color:light-dark(#8a5a00,#ffcf70)}
+.tag.new{background:var(--cta);color:#fff}
+.tag.fresh{background:light-dark(#e2f6ee,#103426);color:light-dark(#0b7a52,#73e0b4)}
+.right{display:flex;align-items:center;gap:10px}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--line)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.ico:hover{border-color:var(--brand2)}
+.ico svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2}
+.ico[aria-pressed=true]{border-color:var(--gold);background:light-dark(#fff8e6,#3a2d10)}
+.ico[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.ico.ap[aria-pressed=true]{border-color:var(--good);background:light-dark(#e2f6ee,#103426)}
+.ico.ap[aria-pressed=true] svg{fill:none;stroke:var(--good)}
+.apply{display:inline-flex;align-items:center;gap:6px;background:var(--cta);color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:0 16px;min-height:40px;box-shadow:0 2px 0 var(--cta2)}
+.apply:hover{background:var(--cta2)}
+.apply svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5}
+@media(max-width:640px){
+  .row{grid-template-columns:42px minmax(0,1fr);padding:14px;align-items:start}
+  .tile{width:42px;height:42px;font-size:17px}
+  .right{grid-column:1/-1;justify-content:flex-start}
+  .right .apply{margin-left:auto}
+}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--soft)}
+.more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 22px;min-height:44px;font-weight:700;cursor:pointer}
+.more:hover{border-color:var(--brand2)}
+footer{border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--soft)}
+footer .wrap{padding-block:20px}
+footer p{margin:3px 0;max-width:90ch}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Top">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#06474d"/><circle cx="25.5" cy="7" r="3.4" fill="#ffb020"/><g stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="M7 30 16 7"/><path d="M13 30 22 7"/><path d="M10.4 24h4.2M12.4 18.8h4.2M14.4 13.6h4.2"/></g></svg>
+      Ladderly <em>PM watch</em>
+    </a>
+    <label class="find">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search title, company or city: APM, fintech, Bengaluru" aria-label="Search jobs" autocomplete="off">
+    </label>
+    <div class="upd"><span class="dot" aria-hidden="true"></span><span id="upd">Loading…</span></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" id="hello">Your morning job report</p>
+      <h1><b id="bigNum">—</b> product roles fit you right now</h1>
+      <p>Product manager, associate product manager and product internship roles for under 1 year of experience. Only roles posted in the last 2 days that are still open, collected every morning from company career pages, Internshala, Wellfound and other job boards.</p>
+      <div class="prof"><span>PM · APM</span><span>Under 1 year</span><span>Posted in last 2 days</span><span>Remote India</span><span>Office in India</span><span>Remote worldwide</span><span>Full-time · Part-time · Internship</span></div>
+    </div>
+    <dl class="kpis">
+      <div class="kpi hot"><dt>New today</dt><dd id="kNew">—</dd></div>
+      <div class="kpi"><dt>Companies hiring</dt><dd id="kCos">—</dd></div>
+      <div class="kpi goal" aria-live="polite">
+        <div class="goalrow"><dt>Applications this week</dt><dd><span id="gNum">0</span> <small>/ 5</small></dd></div>
+        <div class="bar"><i id="gBar"></i></div>
+        <p class="goalmsg" id="gMsg">Aim for 5 strong applications this week.</p>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<section class="recs wrap" aria-labelledby="recT">
+  <div class="h2row"><h2 id="recT">Recommended for you</h2><p>Best fit for under 1 year of experience</p></div>
+  <div class="recgrid" id="recs"></div>
+</section>
+
+<div class="main wrap" id="jobs">
+  <aside class="side" aria-label="Filters">
+    <div><h4>Where</h4>
+      <div class="loc" id="fTab">
+        <button data-v="all" aria-pressed="false">All roles <span class="n" id="n_all">0</span></button>
+        <button data-v="remote_india" aria-pressed="true">Remote · India <span class="n" id="n_remote_india">0</span></button>
+        <button data-v="office_india" aria-pressed="false">Office · India <span class="n" id="n_office_india">0</span></button>
+        <button data-v="remote_anywhere" aria-pressed="false">Remote · worldwide <span class="n" id="n_remote_anywhere">0</span></button>
+        <button data-v="saved" aria-pressed="false">Saved <span class="n" id="n_saved">0</span></button>
+      </div>
+    </div>
+    <div><h4>Job type</h4>
+      <div class="pills" id="fExp"><button data-v="" aria-pressed="true">Any</button><button data-v="Full-time" aria-pressed="false">Full-time</button><button data-v="Part-time" aria-pressed="false">Part-time</button><button data-v="Internship" aria-pressed="false">Internship</button></div>
+    </div>
+    <div><h4>Posted</h4>
+      <div class="pills" id="fDays"><button data-v="1" aria-pressed="false">Last 24 hours</button><button data-v="0" aria-pressed="true">Last 2 days</button></div>
+    </div>
+    <div><h4>Source</h4>
+      <div class="pills" id="fSite"><button data-v="" aria-pressed="true">All</button><button data-v="Company careers" aria-pressed="false">Company careers</button><button data-v="boards" aria-pressed="false">Job boards</button></div>
+    </div>
+    <div>
+      <label class="tog"><input type="checkbox" id="newOnly">New today only</label>
+      <label class="tog"><input type="checkbox" id="hideApplied">Hide jobs I applied to</label>
+      <button class="reset" id="reset">Clear filters</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="reshead">
+      <h2 id="resT">Jobs <span id="count"></span></h2>
+      <select id="sort" aria-label="Sort jobs"><option value="match">Best match</option><option value="new">Newest first</option><option value="posted">Recently posted</option><option value="co">Company A–Z</option></select>
+    </div>
+    <div class="list" id="list"><div class="empty">Loading jobs…</div></div>
+    <button class="more" id="more" hidden>Show more jobs</button>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Apply opens the original posting on the company's careers page or the job board. Check location rules and experience there before applying.</p>
+    <p>Only roles posted in the last 2 days are listed, and each link is checked to make sure the job is still open. Match scores are a guide based on the posting text. Saved and applied marks stay in this browser only.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const saved = store.get('pw_saved'), applied = store.get('pw_applied');
+const DEF = {tab:'all', exp:'', days:'0', site:'', q:'', sort:'match', newOnly:false, hideApplied:false};
+const ui = Object.assign({}, DEF, store.get('pw_ui'));
+if (!['all','remote_india','office_india','remote_anywhere','saved'].includes(ui.tab)) ui.tab = 'all';
+if (!['','Full-time','Part-time','Internship'].includes(ui.exp)) ui.exp = '';
+if (!['0','1'].includes(ui.days)) ui.days = '0';
+if (!['','Company careers','boards'].includes(ui.site)) ui.site = '';
+if (!['match','new','posted','co'].includes(ui.sort)) ui.sort = 'match';
+let jobs = [], shown = 25;
+const GOAL = 5;
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const now = new Date(), today = ymd(now);
+const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const daysAgo = iso => { const [y,m,d] = String(iso).slice(0,10).split('-').map(Number); return Math.round((midnight - new Date(y, m-1, d)) / 864e5); };
+const ago = iso => { const n = daysAgo(iso); return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : `${n}d ago`; };
+const when = j => j.hours_ago == null ? ago(j.posted) : j.hours_ago < 1 ? 'Just now' : j.hours_ago < 24 ? `${j.hours_ago}h ago` : ago(j.posted);
+const weekStart = (() => { const d = new Date(midnight); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); })();
+const TILES = [['#e7f4f3','#075e64'],['#fff1e8','#c2410c'],['#eef2ff','#4338ca'],['#e8f7ef','#0b7a52'],['#fdecef','#be123c'],['#fff7db','#a16207'],['#e9f3fd','#1d5fa8'],['#f3ecfd','#7e3fc1']];
+const tile = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TILES[h % TILES.length]; };
+const MY = ['sql','analytics','a/b testing','saas','fintech','ai','genai','growth','data'];
+const SEC = {remote_india:'Remote · India', office_india:'Office · India', remote_anywhere:'Remote · worldwide'};
+const ICON = {
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'};
+
+function score(j){
+  let s = 50;
+  const t = j.title.toLowerCase();
+  if (/associate product manager|\bapm\b|associate pm/.test(t)) s += 22;
+  else if (/junior|graduate|entry|trainee|rotational/.test(t)) s += 18;
+  else if (/intern/.test(t) || j.type === 'Internship') s += 14;
+  else s += 8;
+  if (j.years_min === 0) s += 10;
+  if (j.section !== 'remote_anywhere') s += 5;
+  if (j.site === 'Company careers') s += 4;
+  if ((j.hours_ago ?? 99) < 24) s += 5;
+  const tech = String(j.tech || '').toLowerCase();
+  s += Math.min(6, MY.filter(k => tech.includes(k)).length * 2);
+  return Math.max(40, Math.min(97, s));
+}
+function ring(m){
+  const c = m >= 80 ? 'var(--good)' : m >= 65 ? 'var(--ok)' : 'var(--low)', r = 18, L = 2 * Math.PI * r;
+  return `<div class="ring" title="${m}% match"><svg viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="${r}"/><circle cx="23" cy="23" r="${r}" stroke="${c}" stroke-linecap="round" stroke-dasharray="${(L * m / 100).toFixed(1)} ${L.toFixed(1)}"/></svg><span>${m}%</span></div>`;
+}
+function tags(j, limit){
+  const out = [];
+  if (j.first_seen === today) out.push('<span class="tag new">New</span>');
+  if (j.type) out.push(`<span class="tag you">${esc(j.type)}</span>`);
+  if (j.experience !== j.type) out.push(`<span class="tag exp">${esc(j.experience === 'not stated' ? 'Exp. not stated' : j.experience)}</span>`);
+  String(j.tech || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, limit)
+    .forEach(t => out.push(`<span class="tag${MY.includes(t.toLowerCase()) ? ' you' : ''}">${esc(t)}</span>`));
+  return out.join('');
+}
+function logo(j){ const [bg, fg] = tile(j.company); return `<div class="tile" style="background:${bg};color:${fg}" aria-hidden="true">${esc((j.company || '?').trim().charAt(0).toUpperCase())}</div>`; }
+function actions(j){
+  const s = !!saved[j.id], a = !!applied[j.id];
+  return `<button class="ico" data-star="${esc(j.id)}" aria-pressed="${s}" aria-label="${s ? 'Remove from saved' : 'Save job'}" title="${s ? 'Saved' : 'Save'}">${ICON.star}</button>
+    <button class="ico ap" data-applied="${esc(j.id)}" aria-pressed="${a}" aria-label="${a ? 'Unmark applied' : 'Mark as applied'}" title="${a ? 'Applied' : 'Mark applied'}">${ICON.check}</button>
+    <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">Apply ${ICON.out}</a>`;
+}
+function row(j){
+  const src = j.site === 'Company careers' ? 'Careers page' : j.site;
+  return `<article class="row${applied[j.id] ? ' applied' : ''}">
+    ${logo(j)}
+    <div class="info">
+      <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+      <div class="sub"><b>${esc(j.company)}</b><span>${esc(j.location)}</span><span>${esc(when(j))} · ${esc(src)}</span>${j.salary ? `<span>${esc(j.salary)}</span>` : ''}</div>
+      <div class="tags">${tags(j, 5)}</div>
+    </div>
+    <div class="right">${ring(j._score)}${actions(j)}</div>
+  </article>`;
+}
+function rec(j){
+  return `<article class="rec">
+    <div class="head">${logo(j)}${ring(j._score)}</div>
+    <div><div class="co">${esc(j.company)} · ${esc(SEC[j.section] || '')}</div><h3>${esc(j.title)}</h3></div>
+    <div class="tags">${tags(j, 3)}</div>
+    <div class="act">${actions(j).replace('class="apply"', 'class="apply"')}</div>
+  </article>`;
+}
+function pass(j){
+  if (ui.tab === 'saved') { if (!saved[j.id]) return false; }
+  else if (ui.tab !== 'all' && j.section !== ui.tab) return false;
+  if (ui.exp && j.type !== ui.exp) return false;
+  if (ui.site === 'Company careers' && j.site !== 'Company careers') return false;
+  if (ui.site === 'boards' && j.site === 'Company careers') return false;
+  if (ui.days !== '0' && daysAgo(j.posted) > Number(ui.days)) return false;
+  if (ui.newOnly && j.first_seen !== today) return false;
+  if (ui.hideApplied && applied[j.id]) return false;
+  if (ui.q){ const t = `${j.title} ${j.company} ${j.tech} ${j.location}`.toLowerCase(); if (!ui.q.toLowerCase().split(/\s+/).every(w => t.includes(w))) return false; }
+  return true;
+}
+function goal(){
+  const n = Object.values(applied).filter(d => String(d) >= weekStart).length;
+  $('#gNum').textContent = n;
+  $('#gBar').style.width = Math.min(100, n / GOAL * 100) + '%';
+  $('#gMsg').textContent = n >= GOAL ? `Goal reached with ${n} applications. Great week.`
+    : n === 0 ? 'Aim for 5 strong applications this week. Start with your recommended roles.'
+    : `${GOAL - n} to go. Your recommended roles are the quickest wins.`;
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2000); }
+function render(){
+  store.set('pw_ui', ui);
+  $('#n_all').textContent = jobs.length;
+  for (const s of Object.keys(SEC)) $('#n_'+s).textContent = jobs.filter(j => j.section === s).length;
+  $('#n_saved').textContent = jobs.filter(j => saved[j.id]).length;
+  for (const [id, key] of [['#fTab','tab'],['#fExp','exp'],['#fDays','days'],['#fSite','site']])
+    document.querySelectorAll(id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ui[key]));
+  const by = {match:(a,b) => b._score - a._score || b.posted.localeCompare(a.posted),
+    new:(a,b) => b.first_seen.localeCompare(a.first_seen) || b.posted.localeCompare(a.posted),
+    posted:(a,b) => b.posted.localeCompare(a.posted), co:(a,b) => a.company.localeCompare(b.company)}[ui.sort];
+  const rows = jobs.filter(pass).sort(by);
+  $('#resT').firstChild.textContent = (ui.tab === 'all' ? 'All roles' : ui.tab === 'saved' ? 'Saved jobs' : SEC[ui.tab]) + ' ';
+  $('#count').textContent = `· ${rows.length}`;
+  $('#list').innerHTML = rows.length ? rows.slice(0, shown).map(row).join('') :
+    `<div class="empty">${ui.tab === 'saved' ? 'Save jobs with the star and they will wait here.' : jobs.length ? 'No jobs match these filters. Try clearing one.' : 'No new PM roles for under 1 year in the last 2 days. New ones are checked every morning.'}</div>`;
+  $('#more').hidden = rows.length <= shown;
+  $('#more').textContent = `Show more jobs (${rows.length - shown} left)`;
+  const picks = jobs.filter(j => !applied[j.id]).sort((a,b) => b._score - a._score || b.posted.localeCompare(a.posted)).slice(0, 4);
+  $('#recs').innerHTML = picks.map(rec).join('') || `<div class="empty">${jobs.length ? 'You have applied to every recommended role. Nice work.' : 'Nothing to recommend yet. Check back tomorrow morning.'}</div>`;
+  goal();
+}
+function pills(id, key){
+  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui[key] = b.dataset.v; shown = 25; render(); });
+}
+pills('#fTab','tab'); pills('#fExp','exp'); pills('#fDays','days'); pills('#fSite','site');
+const syncInputs = () => { $('#q').value = ui.q; $('#sort').value = ui.sort; $('#newOnly').checked = ui.newOnly; $('#hideApplied').checked = ui.hideApplied; };
+syncInputs();
+$('#q').addEventListener('input', e => { ui.q = e.target.value.trim(); shown = 25; render(); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('jobs').scrollIntoView({behavior:'smooth'}); });
+$('#sort').addEventListener('change', e => { ui.sort = e.target.value; render(); });
+$('#newOnly').addEventListener('change', e => { ui.newOnly = e.target.checked; render(); });
+$('#hideApplied').addEventListener('change', e => { ui.hideApplied = e.target.checked; render(); });
+$('#reset').addEventListener('click', () => { Object.assign(ui, DEF, {tab: ui.tab}); syncInputs(); shown = 25; render(); });
+$('#more').addEventListener('click', () => { shown += 25; render(); });
+document.addEventListener('click', e => {
+  const st = e.target.closest('[data-star]'), ap = e.target.closest('[data-applied]');
+  if (st){ const id = st.dataset.star; if (saved[id]) delete saved[id]; else { saved[id] = today; toast('Saved to your list'); } store.set('pw_saved', saved); render(); }
+  if (ap){ const id = ap.dataset.applied; if (applied[id]) delete applied[id]; else { applied[id] = today; toast('Marked as applied. One rung higher.'); } store.set('pw_applied', applied); render(); }
+});
+const h = now.getHours();
+$('#hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + '. Here is today’s report.';
+fetch('data/jobs.json', {cache:'no-store'}).then(r => r.json()).then(d => {
+  jobs = (Array.isArray(d.jobs) ? d.jobs : []).map(j => Object.assign(j, {_score: score(j)}));
+  $('#bigNum').textContent = jobs.length;
+  $('#kNew').textContent = jobs.filter(j => j.first_seen === today).length;
+  $('#kCos').textContent = new Set(jobs.map(j => j.company.trim().toLowerCase())).size;
+  const [dd, tt] = String(d.updated || '').split(' ');
+  $('#upd').textContent = dd ? (dd === today ? `Updated today at ${tt || ''}` : `Updated ${ago(dd).toLowerCase()}`) : 'Not updated yet';
+  render();
+}).catch(() => { $('#list').innerHTML = '<div class="empty">Could not load the job list. Try reloading the page.</div>'; });
+}
+</script>
+</body>
+</html>
