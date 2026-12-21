@@ -1,23 +1,40 @@
 {
-  "updated": "2026-12-19 18:18",
+  "updated": "2026-12-21 18:23",
   "filters": "Product manager / APM, under 1 year, posted in the last 2 days, still open",
   "jobs": [
     {
-      "id": "internshala-1797554450",
+      "id": "internshala-1797834528",
       "section": "remote_india",
       "site": "Internshala",
-      "company": "DeepThought CultureTech Ventures Private Limited",
+      "company": "Reducate.ai",
       "title": "Product Management",
       "location": "Remote, India",
       "experience": "Internship",
       "years_min": 0,
       "type": "Internship",
       "tech": "",
-      "salary": "\u20b9 15,000 - 20,000 /month",
-      "posted": "2026-12-18",
+      "salary": "\u20b9 2,000 /month",
+      "posted": "2026-12-21",
+      "hours_ago": 12,
+      "first_seen": "2026-12-21",
+      "url": "https://internshala.com/internship/detail/work-from-home-product-management-internship-at-reducateai1797834528"
+    },
+    {
+      "id": "internshala-1797754706",
+      "section": "office_india",
+      "site": "Internshala",
+      "company": "SellerGrid",
+      "title": "Product Management",
+      "location": "Office, Bangalore",
+      "experience": "Internship",
+      "years_min": 0,
+      "type": "Internship",
+      "tech": "",
+      "salary": "\u20b9 10,000 - 10,001 /month",
+      "posted": "2026-12-20",
       "hours_ago": 36,
-      "first_seen": "2026-12-19",
-      "url": "https://internshala.com/internship/detail/work-from-home-product-management-internship-at-deepthought-culturetech-ventures-private-limited1797554450"
+      "first_seen": "2026-12-21",
+      "url": "https://internshala.com/internship/detail/product-management-internship-in-bangalore-at-sellergrid1797754706"
     }
   ]
 }
