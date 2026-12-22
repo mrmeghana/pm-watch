@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My product manager job watch</title>
-<meta name="claude:search" content="A job board of product manager, associate product manager and product internship roles for under 1 year of experience: remote for India, remote worldwide, and office or hybrid across India, posted in the last 2 days and still open, refreshed every morning.">
+<meta name="claude:search" content="A job board of product manager, associate product manager and product internship roles for 0 to 1 year of experience: remote for India, remote worldwide, and office or hybrid across India, posted in the last week and still open, refreshed daily.">
 <meta name="theme-color" content="#06474d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,7 @@ h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.01em}
 }
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--soft)}
 .more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 22px;min-height:44px;font-weight:700;cursor:pointer}
+.more[hidden]{display:none}
 .more:hover{border-color:var(--brand2)}
 footer{border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--soft)}
 footer .wrap{padding-block:20px}
@@ -175,8 +176,8 @@ footer p{margin:3px 0;max-width:90ch}
     <div>
       <p class="eyebrow" id="hello">Your morning job report</p>
       <h1><b id="bigNum">—</b> <span id="bigWord">product roles fit</span> you right now</h1>
-      <p>Product manager, associate product manager and product internship roles for under 1 year of experience. Only roles posted in the last 2 days that are still open, collected every morning from company career pages, Internshala, Wellfound and other job boards.</p>
-      <div class="prof"><span>PM · APM</span><span>Under 1 year</span><span>Posted in last 2 days</span><span>Remote India</span><span>Office in India</span><span>Remote worldwide</span><span>Full-time · Part-time · Internship</span></div>
+      <p>Product manager, associate product manager and product internship roles that ask for 0, 6 months or 1 year of experience. All are still open, and you can see the last 24 hours, 2 days or 1 week. Collected daily from company career pages, Internshala, Shine, Apna, Wellfound and other job boards.</p>
+      <div class="prof"><span>PM · APM</span><span>0 to 1 year</span><span id="winChip">Posted in last 2 days</span><span>Remote India</span><span>Office in India</span><span>Remote worldwide</span><span>Full-time · Part-time · Internship</span></div>
     </div>
     <dl class="kpis">
       <div class="kpi hot"><dt>New today</dt><dd id="kNew">—</dd></div>
@@ -191,7 +192,7 @@ footer p{margin:3px 0;max-width:90ch}
 </header>
 
 <section class="recs wrap" aria-labelledby="recT">
-  <div class="h2row"><h2 id="recT">Recommended for you</h2><p>Best fit for under 1 year of experience</p></div>
+  <div class="h2row"><h2 id="recT">Recommended for you</h2><p>Best fit for 0 to 1 year of experience</p></div>
   <div class="recgrid" id="recs"></div>
 </section>
 
@@ -210,7 +211,7 @@ footer p{margin:3px 0;max-width:90ch}
       <div class="pills" id="fExp"><button data-v="" aria-pressed="true">Any</button><button data-v="Full-time" aria-pressed="false">Full-time</button><button data-v="Part-time" aria-pressed="false">Part-time</button><button data-v="Internship" aria-pressed="false">Internship</button></div>
     </div>
     <div><h4>Posted</h4>
-      <div class="pills" id="fDays"><button data-v="1" aria-pressed="false">Last 24 hours</button><button data-v="0" aria-pressed="true">Last 2 days</button></div>
+      <div class="pills" id="fDays"><button data-v="1" aria-pressed="false">Last 24 hours</button><button data-v="2" aria-pressed="true">Last 2 days</button><button data-v="7" aria-pressed="false">Last 1 week</button></div>
     </div>
     <div><h4>Source</h4>
       <div class="pills" id="fSite"><button data-v="" aria-pressed="true">All</button><button data-v="Company careers" aria-pressed="false">Company careers</button><button data-v="boards" aria-pressed="false">Job boards</button></div>
@@ -229,13 +230,14 @@ footer p{margin:3px 0;max-width:90ch}
     </div>
     <div class="list" id="list"><div class="empty">Loading jobs…</div></div>
     <button class="more" id="more" hidden>Show more jobs</button>
+    <button class="more" id="wider" hidden>See the last 1 week</button>
   </main>
 </div>
 
 <footer>
   <div class="wrap">
     <p>Apply opens the original posting on the company's careers page or the job board. Check location rules and experience there before applying.</p>
-    <p>Only roles posted in the last 2 days are listed, and each link is checked to make sure the job is still open. Match scores are a guide based on the posting text. Saved and applied marks stay in this browser only.</p>
+    <p>Only roles posted in the last week are listed, and postings that have closed are removed. “Exp. not stated” means the posting reads as entry level but gives no number, so check it before applying. Match scores are a guide based on the posting text. Saved and applied marks stay in this browser only.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -249,11 +251,11 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const saved = store.get('pw_saved'), applied = store.get('pw_applied');
-const DEF = {tab:'all', exp:'', days:'0', site:'', q:'', sort:'match', newOnly:false, hideApplied:false};
+const DEF = {tab:'all', exp:'', days:'2', site:'', q:'', sort:'match', newOnly:false, hideApplied:false};
 const ui = Object.assign({}, DEF, store.get('pw_ui'));
 if (!['all','remote_india','office_india','remote_anywhere','saved'].includes(ui.tab)) ui.tab = 'all';
 if (!['','Full-time','Part-time','Internship'].includes(ui.exp)) ui.exp = '';
-if (!['0','1'].includes(ui.days)) ui.days = '0';
+if (!['1','2','7'].includes(ui.days)) ui.days = '2';
 if (!['','Company careers','boards'].includes(ui.site)) ui.site = '';
 if (!['match','new','posted','co'].includes(ui.sort)) ui.sort = 'match';
 let jobs = [], shown = 25;
@@ -282,7 +284,8 @@ function score(j){
   else if (/junior|graduate|entry|trainee|rotational/.test(t)) s += 18;
   else if (/intern/.test(t) || j.type === 'Internship') s += 14;
   else s += 8;
-  if (j.years_min === 0) s += 10;
+  if (j.years_min != null) s += j.years_min < 1 ? 10 : 4;
+  if (j.unconfirmed) s -= 12;
   if (j.section !== 'remote_anywhere') s += 5;
   if (j.site === 'Company careers') s += 4;
   if ((j.hours_ago ?? 99) < 24) s += 5;
@@ -330,13 +333,15 @@ function rec(j){
     <div class="act">${actions(j).replace('class="apply"', 'class="apply"')}</div>
   </article>`;
 }
+const WIN = {1:'last 24 hours', 2:'last 2 days', 7:'last 1 week'};
+const fresh = (j, d = ui.days) => j._age <= Number(d) * 24;
 function pass(j){
   if (ui.tab === 'saved') { if (!saved[j.id]) return false; }
   else if (ui.tab !== 'all' && j.section !== ui.tab) return false;
   if (ui.exp && j.type !== ui.exp) return false;
   if (ui.site === 'Company careers' && j.site !== 'Company careers') return false;
   if (ui.site === 'boards' && j.site === 'Company careers') return false;
-  if (ui.days !== '0' && daysAgo(j.posted) > Number(ui.days)) return false;
+  if (ui.tab !== 'saved' && !fresh(j)) return false;
   if (ui.newOnly && j.first_seen !== today) return false;
   if (ui.hideApplied && applied[j.id]) return false;
   if (ui.q){ const t = `${j.title} ${j.company} ${j.tech} ${j.location}`.toLowerCase(); if (!ui.q.toLowerCase().split(/\s+/).every(w => t.includes(w))) return false; }
@@ -353,8 +358,14 @@ function goal(){
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2000); }
 function render(){
   store.set('pw_ui', ui);
-  $('#n_all').textContent = jobs.length;
-  for (const s of Object.keys(SEC)) $('#n_'+s).textContent = jobs.filter(j => j.section === s).length;
+  const pool = jobs.filter(j => fresh(j)), older = jobs.filter(j => fresh(j, 7)).length - pool.length;
+  $('#bigNum').textContent = pool.length;
+  $('#bigWord').textContent = pool.length === 1 ? 'product role fits' : 'product roles fit';
+  $('#winChip').textContent = 'Posted in ' + WIN[ui.days];
+  $('#kNew').textContent = pool.filter(j => j.first_seen === today).length;
+  $('#kCos').textContent = new Set(pool.map(j => j.company.trim().toLowerCase())).size;
+  $('#n_all').textContent = pool.length;
+  for (const s of Object.keys(SEC)) $('#n_'+s).textContent = pool.filter(j => j.section === s).length;
   $('#n_saved').textContent = jobs.filter(j => saved[j.id]).length;
   for (const [id, key] of [['#fTab','tab'],['#fExp','exp'],['#fDays','days'],['#fSite','site']])
     document.querySelectorAll(id + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ui[key]));
@@ -365,11 +376,13 @@ function render(){
   $('#resT').firstChild.textContent = (ui.tab === 'all' ? 'All roles' : ui.tab === 'saved' ? 'Saved jobs' : SEC[ui.tab]) + ' ';
   $('#count').textContent = `· ${rows.length}`;
   $('#list').innerHTML = rows.length ? rows.slice(0, shown).map(row).join('') :
-    `<div class="empty">${ui.tab === 'saved' ? 'Save jobs with the star and they will wait here.' : jobs.length ? 'No jobs match these filters. Try clearing one.' : 'No new PM roles for under 1 year in the last 2 days. New ones are checked every morning.'}</div>`;
+    `<div class="empty">${ui.tab === 'saved' ? 'Save jobs with the star and they will wait here.' : pool.length ? 'No jobs match these filters. Try clearing one.' : `No PM roles for 0 to 1 year in the ${WIN[ui.days]}.`}</div>`;
+  $('#wider').hidden = ui.days === '7' || ui.tab === 'saved' || older < 1;
+  $('#wider').textContent = `See ${older} more from the last 1 week`;
   $('#more').hidden = rows.length <= shown;
   $('#more').textContent = `Show more jobs (${rows.length - shown} left)`;
-  const picks = jobs.filter(j => !applied[j.id]).sort((a,b) => b._score - a._score || b.posted.localeCompare(a.posted)).slice(0, 4);
-  $('#recs').innerHTML = picks.map(rec).join('') || `<div class="empty">${jobs.length ? 'You have applied to every recommended role. Nice work.' : 'Nothing to recommend yet. Check back tomorrow morning.'}</div>`;
+  const picks = pool.filter(j => !applied[j.id]).sort((a,b) => b._score - a._score || b.posted.localeCompare(a.posted)).slice(0, 4);
+  $('#recs').innerHTML = picks.map(rec).join('') || `<div class="empty">${pool.length ? 'You have applied to every recommended role. Nice work.' : 'Nothing to recommend here yet. Try the last 1 week.'}</div>`;
   goal();
 }
 function pills(id, key){
@@ -384,6 +397,7 @@ $('#sort').addEventListener('change', e => { ui.sort = e.target.value; render();
 $('#newOnly').addEventListener('change', e => { ui.newOnly = e.target.checked; render(); });
 $('#hideApplied').addEventListener('change', e => { ui.hideApplied = e.target.checked; render(); });
 $('#reset').addEventListener('click', () => { Object.assign(ui, DEF, {tab: ui.tab}); syncInputs(); shown = 25; render(); });
+$('#wider').addEventListener('click', () => { ui.days = '7'; shown = 25; render(); });
 $('#more').addEventListener('click', () => { shown += 25; render(); });
 document.addEventListener('click', e => {
   const st = e.target.closest('[data-star]'), ap = e.target.closest('[data-applied]');
@@ -393,11 +407,9 @@ document.addEventListener('click', e => {
 const h = now.getHours();
 $('#hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + '. Here is today’s report.';
 fetch('data/jobs.json', {cache:'no-store'}).then(r => r.json()).then(d => {
-  jobs = (Array.isArray(d.jobs) ? d.jobs : []).map(j => Object.assign(j, {_score: score(j)}));
-  $('#bigNum').textContent = jobs.length;
-  $('#bigWord').textContent = jobs.length === 1 ? 'product role fits' : 'product roles fit';
-  $('#kNew').textContent = jobs.filter(j => j.first_seen === today).length;
-  $('#kCos').textContent = new Set(jobs.map(j => j.company.trim().toLowerCase())).size;
+  // ages in the file are from when it was made, so add the hours since then
+  const since = Math.max(0, (Date.now() - new Date(String(d.updated || '').replace(' ', 'T'))) / 36e5) || 0;
+  jobs = (Array.isArray(d.jobs) ? d.jobs : []).map(j => Object.assign(j, {_score: score(j), _age: (j.hours_ago ?? daysAgo(j.posted) * 24) + since}));
   const [dd, tt] = String(d.updated || '').split(' ');
   $('#upd').textContent = dd ? (dd === today ? `Updated today at ${tt || ''}` : `Updated ${ago(dd).toLowerCase()}`) : 'Not updated yet';
   render();
